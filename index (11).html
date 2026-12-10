@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도농고 교직원 보건 안내</title>
+<meta name="claude:search" content="고등학교 교직원을 위한 보건 안내 웹페이지입니다. 보건실 1년 이용 통계, 보건실 이용·요양 방법, 응급환자 발생 시 처리 체계, 학교 감염병 대응 단계, 학교안전공제회 신청 절차를 한 페이지에 정리했습니다. 교직원 의무연수(심폐소생술, 감염병) 안내와 이수증 제출 링크도 있습니다. 흰 바탕에 무채색 톤의 차분한 안내 리플릿 형태입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 실무적인 교직원 안내문. 결론(무엇을 하면 되는지) 먼저.
+   IDEA: 보건실 벽에 붙는 응급 안내 리플릿 — 십자 표식, 단계별 흐름표.
+   PICTURE: 첫 화면에 "응급환자 발생 시 3단계" 흐름도와 핵심 숫자.
+   COLOUR and TYPE: 흰 바탕, 무채색 슬레이트 톤. Noto Sans KR 4단계 크기.
+   LAYOUT: 상단 섹션 링크 한 줄, 섹션마다 제목이 요점을 말하고 표·카드가 이어짐. 600px 이하 1열. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#eceef1);--mut:light-dark(#566275,#a3aec0);
+--line:light-dark(#dfe4ec,#2a3242);--soft:light-dark(#f4f6fa,#171d28);
+--red:light-dark(#2b2f36,#e4e7ec);--redbg:light-dark(#eef0f3,#20252e);
+--blue:light-dark(#3d4654,#c3cad6);--bluebg:light-dark(#f2f3f5,#1b212b);--bar:light-dark(#5b6472,#9aa4b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 8px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:24px 0 8px;font-weight:700}
+p{margin:6px 0 10px;max-width:70ch}
+.lead{color:var(--mut);font-size:17px}
+.small{font-size:13px;color:var(--mut)}
+header.hero{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.cross{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--ink);border-radius:10px;margin-bottom:14px}
+.flow{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(20,24,30,.06)}
+.flow h3{margin:0 0 12px;font-size:17px}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900}
+.step b{display:block}
+.step span{font-size:14px;color:var(--mut)}
+nav.toc{position:relative;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.scroll{overflow-x:auto}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1200px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--blue);outline-offset:-2px}
+section.band:nth-of-type(even){background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+section.band:nth-of-type(odd) .card{background:var(--soft)}
+.card h3{margin-top:0}
+ul,ol{padding-left:1.3em;margin:6px 0}li{margin:4px 0}
+.note{border-radius:12px;padding:14px 18px;background:var(--bluebg);margin:14px 0}
+.warn{background:var(--redbg)}
+.warn b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:20px;background:var(--line);border-radius:0 4px 4px 0;position:relative}
+.bar .f{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.bar:hover .f{filter:brightness(1.15)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+.stat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat strong{display:block;font-size:clamp(22px,3vw,28px);font-weight:900;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.stage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.stage div{border-radius:12px;padding:12px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.stage b{display:block;font-size:15px}
+.stage div:nth-child(4){border-color:var(--ink)}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bluebg);color:var(--blue);font-weight:700;white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tl .card{border-top:3px solid var(--ink)}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+a{color:var(--blue)}
+@media(max-width:860px){.hero-grid,.grid3,.tl{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:5.5em minmax(0,1fr) 3.8em}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}}
+@media print{nav.toc{display:none}}
+.sheet{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;margin-top:6px}
+.sheet:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="cross" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28"><path d="M10 2h8v8h8v8h-8v8h-8v-8H2v-8h8z" fill="#ffffff"/></svg></div>
+   <h1>교직원 보건 안내</h1>
+   <p class="lead">도농고등학교 보건실 이용 통계와 응급처치 체계, 감염병 대응, 학교안전공제회 처리 방법을 한곳에 모았습니다. 학생이 다치거나 아플 때 아래 순서대로 대응해 주세요.</p>
+  </div>
+  <div class="flow" aria-label="응급환자 발생 시 처리 순서">
+   <h3>응급환자 발생 시, 처음 본 교직원은</h3>
+   <div class="step"><div class="num">1</div><div><b>위급하면 즉시 119 신고</b><span>의식 없음, 심한 호흡곤란, 맥박 약함·없음, 심한 출혈, 개방성 골절</span></div></div>
+   <div class="step"><div class="num">2</div><div><b>보건교사·담임교사에게 연락</b><span>환자는 불필요하게 옮기지 말고 편안한 자세 유지, 현장 관리</span></div></div>
+   <div class="step"><div class="num">3</div><div><b>초기 상황을 보건교사에게 설명</b><span>담임교사는 30분 이내 학부모 연락, 추측성 언급은 자제</span></div></div>
+   <div class="step"><div class="num">4</div><div><b>사고 후 3일 이내 공제회 통지</b><span>수업 중은 교과 담당, 쉬는 시간·점심·등하교는 담임</span></div></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="섹션 바로가기"><div class="scroll">
+ <a href="#intro">보건실 소개·통계</a><a href="#use">보건실 이용방법</a><a href="#rest">보건실 요양방법</a><a href="#emergency">응급처치체계</a><a href="#infection">감염병 관련</a><a href="#safe">안전공제회</a><a href="#training">교직원 의무연수</a>
+</div></nav>
+
+<main>
+<section class="band" id="intro"><div class="wrap">
+ <h2>보건실 소개: 9월 방문이 가장 많았습니다</h2>
+ <p class="lead">2026학년도(2026. 3. 3. ~ 12. 10.) 보건실 기록 시스템의 방문·증상·침실안정 통계입니다. 학생 개인정보는 넣지 않고 합계만 실었습니다.</p>
+ <p>일반 방문은 모두 4,340건(학생 3,654건, 요보호 686건)으로 운영일 하루 평균 약 26건입니다. 침실안정 입실은 304건(5월부터 집계, 침상 4개)이며 평균 사용시간은 45분입니다.</p>
+
+ <h3>월별 방문 건수</h3>
+ <div class="bars" id="visitBars" role="img" aria-label="월별 보건실 방문 건수 막대그래프"></div>
+ <div class="tbl scroll"><table>
+  <thead><tr><th>월</th><th class="n">학생</th><th class="n">요보호</th><th class="n">합계</th></tr></thead>
+  <tbody id="visitRows"></tbody>
+ </table></div>
+
+ <h3>증상별 분포: 소화기계·근골격계·순환기계 순</h3>
+ <div class="bars" id="symBars" role="img" aria-label="증상 분류별 건수 막대그래프"></div>
+ <p class="small">증상 분석 총 4,106건(학생 전체). 한 방문에 증상이 여러 개 기록될 수 있어 방문 건수와 다릅니다.</p>
+
+ <h3>침실안정(요양) 통계</h3>
+ <div class="grid2">
+  <div class="card"><h3>월별 입실 건수</h3><div class="bars" id="bedMon"></div><p class="small">침실안정 기록은 2026년 5월부터 집계됨. 12월은 10일까지.</p></div>
+  <div class="card"><h3>입실 시각별 건수</h3><div class="bars" id="bedHr"></div><p class="small">오전 10~11시와 오후 2시에 입실이 가장 많습니다.</p></div>
+ </div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card"><h3>학년별</h3><div class="bars" id="bedGr"></div></div>
+  <div class="card"><h3>침상별 활용</h3><div class="bars" id="bedBed"></div><p class="small">304건 모두 1시간 이내(최대 50분)로 요양 원칙이 지켜졌습니다. 교직원 이용 0건.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="use"><div class="wrap">
+ <h2>보건실 이용방법: 처치·투약·상담 후 방문증 발급</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>학생이 보건실에 갈 때</h3>
+   <ul>
+    <li>보건실에서는 응급처치, 투약, 건강상담 등을 하고 그 내용을 보건일지에 기록합니다.</li>
+    <li>방문한 학생에게는 <b>보건실 방문증</b>(학년·반·번호·이름, 증상 및 치료, 방문한 시간·나간 시간)을 발급합니다. 교실로 돌아온 학생의 방문 시간 확인에 활용해 주세요.</li>
+    <li>침상에서 쉬어야 하는 경우는 아래 <a href="#rest">보건실 요양방법</a>에 따라 담당교사 확인을 거칩니다.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>교직원께 부탁드리는 점</h3>
+   <ul>
+    <li>요보호 학생(건강 특이사항이 있는 학생)은 학년 초 건강조사로 파악해 담임교사께 안내합니다. 수업·생활지도 시 참고해 주세요. 개인정보 노출에 유의해 주세요.</li>
+    <li>학년 초 보호자에게 약물 알레르기 등 건강 특이사항, 보호자·대행자 연락처, 주로 이용하는 병·의원, 보호자 연락이 안 될 때 인근 병원 이송 동의를 받아 둡니다.</li>
+    <li>보건교사 부재 시 보건업무 대행: 환자관리는 담임교사, 그 외 업무는 학생자치복지부장.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:16px">
+  <div class="card"><h3>교내 구급함</h3><p>학년부실, 2층 교무실에 비치되어 있고 현장체험학습 때 가져갈 수 있습니다.</p></div>
+  <div class="card"><h3>자동심장충격기</h3><p>보건교사가 수시로 관리·점검합니다. 심폐소생술 연수 때 사용법을 함께 익힙니다.</p></div>
+  <div class="card"><h3>의약품</h3><p>오·남용 방지를 위해 보건실에서 보관·관리하며, 3월·9월에 재고를 파악해 구입합니다.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="rest"><div class="wrap">
+ <h2>보건실 요양방법: 요양확인서가 있어야 출석 인정</h2>
+ <div class="tl">
+  <div class="card"><span class="chip">1. 입실 전</span><h3>담당교사 확인</h3><p>담임 또는 교과 담당교사의 확인을 받은 뒤 보건교사와 상담하여 요양 여부를 정합니다. <b>보건실 입실증</b>(학번·성명·증상·요양 교시, 담당교사 서명)을 사용합니다.</p></div>
+  <div class="card"><span class="chip">2. 요양 중</span><h3>1시간 이내</h3><p>보건실 요양은 1시간 이내로 합니다. 요양·투약·처치·상담 내용은 보건일지에 기록합니다.</p></div>
+  <div class="card"><span class="chip">3. 1시간 초과 시</span><h3>가정 연락</h3><p>더 오래 안정이 필요하면 가정에 연락하여 가정에서 안정을 취하도록 조치합니다.</p></div>
+ </div>
+ <div class="note warn"><b>출석 처리 지침</b> · 보건교사의 보건실 요양확인서를 받은 학생만 출석으로 처리합니다.</div>
+</div></section>
+
+<section class="band" id="emergency"><div class="wrap">
+ <h2>응급처치체계: 위급하면 119, 아니면 보건실 처치 후 학부모 연락</h2>
+ <div class="tbl"><table class="stack">
+  <thead><tr><th>구분</th><th>위급·위독한 경우</th><th>위급하지 않으나 병원 이송이 필요한 경우</th></tr></thead>
+  <tbody>
+   <tr><td>상황</td><td>의식 없음, 심한 호흡곤란, 맥박이 약하거나 없음, 심한 출혈, 개방성 골절, 응급수술이 필요한 경우</td><td>경미한 부상·단순외상, 염좌·탈구·단순골절 의심, 고열 등</td></tr>
+   <tr><td>최초 발견 교사</td><td>119 신고, 보건교사·담임교사에게 연락, 현장 관리 후 초기 상황 설명</td><td>보건교사·담임교사에게 연락, 현장 관리 후 초기 상황 설명</td></tr>
+   <tr><td>보건교사</td><td>응급처치, 필요 시 심폐소생술(기도 유지, 척추손상 유의), 이송 준비, 관리자 보고</td><td>응급처치 후 담임교사에게 통보, 보건일지 기록</td></tr>
+   <tr><td>담임교사</td><td>즉시 학부모 연락(환자 상태, 이송 병원 안내)</td><td>학부모에게 연락하여 가까운 병원으로 이송하도록 안내</td></tr>
+   <tr><td>이송</td><td>보건교사와 담임교사가 함께 이송. 응급처치자는 차량을 운전하지 않음</td><td>학부모에게 인계 원칙. 연락이 안 되면 담임교사가 이송(부재 시 부담임·학년부장 등)</td></tr>
+   <tr><td>치료비</td><td colspan="2">학부모 동행 시 학부모 지불, 연락이 안 되면 후불 처리 후 학부모에게 연락. 안전공제회 해당 시 담임(또는 해당 교과교사)이 신청</td></tr>
+   <tr><td>출장·경비</td><td colspan="2">이송에 동행한 교직원(응급처치자, 운전자)은 반드시 출장 처리. 사전 처리가 어려우면 구두 보고 후 사후 결재. 이송 경비가 출장비를 넘으면 학교회계(학생 복지비)에서 지출</td></tr>
+  </tbody>
+ </table></div>
+ <div class="note">병원 선택은 <b>학부모 의견을 존중</b>합니다. 학부모 연락은 사고 후 <b>30분 이내</b>, 학생 상태에 대한 추측성 언급은 피해 주세요. 보건교사는 또 다른 응급환자를 위해 가능하면 교내에 대기합니다.</div>
+
+ <h3>응급상황 시 역할 분담</h3>
+ <div class="tbl"><table class="stack">
+  <thead><tr><th>반</th><th>담당</th><th>주요 역할</th></tr></thead>
+  <tbody>
+   <tr><td>총괄</td><td>교장</td><td>응급활동 체계 최종 책임, 상황 총괄 지휘, 교직원 응급처치교육 지원</td></tr>
+   <tr><td>대책반장</td><td>교감</td><td>역할 분담 조정, 사고 예방 대책 수립, 보건교사·담임 부재 시 대행자 지정</td></tr>
+   <tr><td>지원반</td><td>교무·체육보건 부장</td><td>이송교사 수업 조정, 출장 처리 지원, 재발 방지 대책. 보건교사 병원 동행 시 보건실 업무 대행</td></tr>
+   <tr><td>행정지원</td><td>행정실장</td><td>응급 관련 예산 지원, 시설 안전점검, 안전공제 서류 처리</td></tr>
+   <tr><td>처치반</td><td>보건교사</td><td>응급처치, 이송 방법·동행 결정 및 보고, 병원 연락, 경과 기록, 응급처치·심폐소생술 교육</td></tr>
+   <tr><td>후송반</td><td>담임교사</td><td>학부모 비상연락, 필요 시 병원 동행, 관리자 보고, 치료 종결 후 필요 시 공제 신청. 부재 시 생활담임 대행</td></tr>
+   <tr><td>일반 교사</td><td>모든 교직원</td><td>처음 인지 시 보건·담임교사에게 연락, 1차 응급처치, 환자 이동 자제</td></tr>
+  </tbody>
+ </table></div>
+
+ <div class="grid2">
+  <div class="card">
+   <h3>119에 꼭 불러야 할 때</h3>
+   <ul>
+    <li>응급증상이 있을 때(기도폐쇄, 심한 호흡곤란, 맥박 약함·없음, 심한 출혈, 의식 없음, 개방골절, 응급수술 필요)</li>
+    <li>이송 중 증상이 계속 나빠질 우려가 있을 때</li>
+    <li>이송 중 계속 처치가 필요할 때</li>
+    <li>병원이 멀거나 교통 정체가 예상될 때</li>
+    <li>판단이 모호할 때는 119에 전화로 문의</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>119 신고 요령</h3>
+   <ol>
+    <li>위치와 발생 시각</li>
+    <li>응급 상황 내용(심장발작, 사고 등)</li>
+    <li>도움이 필요한 환자 수</li>
+    <li>환자의 상태</li>
+    <li>지금까지 한 응급처치(심폐소생술 등)</li>
+    <li>"끊어도 되겠습니까?" 확인 후 종료</li>
+   </ol>
+   <p class="small">더 이상 지시가 없을 때까지 통화를 유지하고, 구급대 도착 전까지 그 휴대폰은 다른 용도로 쓰지 않습니다.</p>
+  </div>
+ </div>
+
+ <h3>인근 응급의료기관</h3>
+ <div class="tbl scroll"><table>
+  <thead><tr><th>병원</th><th>전화</th><th class="n">거리</th><th class="n">소요</th><th>구급차</th><th>구분</th></tr></thead>
+  <tbody>
+   <tr><td>구리한양대병원</td><td style="white-space:nowrap">1644-9118</td><td class="n">2.8km</td><td class="n">약 9분</td><td>보유</td><td>3차 병원</td></tr>
+   <tr><td>구리백병원</td><td style="white-space:nowrap">557-6313</td><td class="n">2.6km</td><td class="n">약 9분</td><td>보유</td><td>1차 병원</td></tr>
+   <tr><td>윤서병원</td><td style="white-space:nowrap">553-6650</td><td class="n">2.4km</td><td class="n">약 8분</td><td>보유</td><td>2차 병원</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small">전화번호와 구분은 2025학년도 학교보건계획 기준입니다.</p>
+
+</div></section>
+
+<section class="band" id="infection"><div class="wrap">
+ <h2>감염병 관련: 유증상자를 보면 보건실로 동행, 학부모에게 진료 요청</h2>
+ <p class="lead">학교 감염병은 예방 → 대응 1·2·3단계 → 복구의 5단계로 대응합니다. 학교 감염병 관리조직은 3단계부터 본격 운영합니다.</p>
+ <div class="stage">
+  <div><b>예방</b>평소 수준. 수동 감시, 예방교육, 방역물품 비축</div>
+  <div><b>대응 1단계</b>감염병 유증상자 발견</div>
+  <div><b>대응 2단계</b>의료기관이 확인한 (의심)환자 발생, 능동 감시 시작</div>
+  <div><b>대응 3단계</b>(의심)환자 2명 이상, 관리조직 활성화</div>
+  <div><b>복구</b>모두 완치, 수업 결손 보충·심리지원</div>
+ </div>
+
+ <h3>담임·교과 선생님이 하실 일 (대응 1단계)</h3>
+ <div class="grid2">
+  <div class="card"><ul>
+   <li>유증상자 발견 시 보건교사에게 연락하고 마스크 착용 필요 여부를 확인합니다(기침, 발열, 발열을 동반한 두통, 인후통, 침샘 비대 등).</li>
+   <li>학생이 <b>혼자 이동하지 않도록</b> 담당교사가 2m 정도 거리를 두고 보건실까지 동행합니다. 필요하면 둘 다 마스크를 씁니다. 임신부 등 고위험군 교사는 다른 교사가 대신합니다.</li>
+   <li>학부모에게 연락하여 의료기관 진료를 요청합니다(등교중지 안내서·진료확인서 배부).</li>
+  </ul></div>
+  <div class="card"><ul>
+   <li>교실은 최소 2~3시간 창문과 문을 열어 환기하고 소독합니다.</li>
+   <li>손 씻기, 기침예절 등 위생수칙을 교육합니다.</li>
+   <li>학생이 감염병 증상으로 결석한 것을 알게 되면 즉시 보건교사에게 알리고, 보호자에게 진료 여부와 출석 인정에 필요한 서류를 안내합니다.</li>
+   <li>발열은 측정 부위와 관계없이 37.8℃ 이상입니다.</li>
+  </ul></div>
+ </div>
+
+ <h3>진료 결과에 따른 조치와 출결</h3>
+ <ul>
+  <li>등교중지가 필요한 감염병으로 확진되면 의사 소견에 따른 격리 기간 동안 등교중지합니다. 의심되는 경우 확진 여부 확인까지 등교중지합니다.</li>
+  <li>등교중지 기간은 <b>출석으로 인정</b>합니다. 진료 결과 감염병이 아니었어도 결과 확인까지의 기간은 출석으로 인정합니다.</li>
+  <li>담임교사는 출석부에 출석인정으로 처리하고 비고에 등교중지 사유를 적습니다. NEIS 보고는 보건교사가 합니다.</li>
+  <li>등교 재개 시 서류: 진료확인서, 의사소견서, 진단서, 처방전 중 1부(국가위기 상황에는 계산서나 영수증도 가능).</li>
+ </ul>
+
+ <h3>2단계 이후 담임교사 역할</h3>
+ <ul>
+  <li>능동 감시 대상 학급은 결석·조퇴·지각 사유를 확인하고 학급 학생의 증상을 관찰해 추가 환자를 파악합니다. 3단계에는 매일 1교시 후 보건교사에게 전달합니다.</li>
+  <li>밀접접촉자는 (의심)환자가 속한 학급 전체입니다. 최대 잠복기 동안 추가 환자 발생을 살피고, 호흡기 감염병이면 마스크 착용을 지도합니다.</li>
+  <li>조·종례 때 5분 내외로 해당 감염병의 증상·예방법을 교육하고 가정통신문을 배부합니다.</li>
+  <li>등교중지 학생의 수업 결손 보충과 생활지도, 필요 시 전문상담사 연계 심리지원을 합니다.</li>
+ </ul>
+ <div class="note">감염병에 걸린 것은 학생의 잘못이 아닙니다. 일시적 격리와 마스크 착용은 환자라는 뜻이 아니라 확인 전 필요한 사전조치임을 학생들에게 알려 낙인이 생기지 않도록 해 주세요.</div>
+
+ <h3>주요 감염병 등교중지 기간</h3>
+ <div class="tbl"><table class="stack">
+  <thead><tr><th>감염병</th><th>주요 증상</th><th>등교중지 기간</th><th>잠복기</th></tr></thead>
+  <tbody id="disRows"></tbody>
+ </table></div>
+ <p class="small">출처: 2025학년도 학교보건 및 건강증진계획(학생 감염병 예방·위기대응 매뉴얼 기준). 격리 기간은 원칙적으로 의사 소견을 따릅니다.</p>
+
+ <h3>월별 유의 감염병 (예방교육 연간계획)</h3>
+ <div class="tbl scroll"><table>
+  <thead><tr><th>시기</th><th>주제</th></tr></thead>
+  <tbody>
+   <tr><td>3월</td><td>감염병 예방 및 관리방법, 인플루엔자</td></tr>
+   <tr><td>4월</td><td>개인위생(손 씻기, 기침예절, 마스크 착용), 수두</td></tr>
+   <tr><td>5월</td><td>유행성이하선염</td></tr>
+   <tr><td>6월</td><td>유행성각결막염</td></tr>
+   <tr><td>7월</td><td>수족구병</td></tr>
+   <tr><td>9월</td><td>가을철 유행 감염병(유행성 출혈열, 쯔쯔가무시, 렙토스피라증)</td></tr>
+   <tr><td>10월</td><td>성홍열</td></tr>
+   <tr><td>11월</td><td>인플루엔자</td></tr>
+   <tr><td>12월</td><td>결핵</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="safe"><div class="wrap">
+ <h2>학교안전공제회: 사고 후 3일 이내 학교에서 통지</h2>
+ <div class="tl">
+  <div class="card"><span class="chip">1단계 · 학교</span><h3>사고 통지</h3><ul>
+   <li>학교에서만 가능</li>
+   <li>수업시간: 해당 교과 담당교사<br>등교·하교·쉬는 시간·점심시간: 담임교사</li>
+   <li>사고일로부터 <b>3일 이내</b></li>
+   <li>공제급여관리시스템(<a href="https://www.schoolsafe.or.kr">www.schoolsafe.or.kr</a>) 학교사용자 로그인</li>
+   <li>학교장 승인 필요: 통지 후 꼭 교장선생님께 메시지를 보내 주세요.</li>
+  </ul></div>
+  <div class="card"><span class="chip">2단계 · 학교 또는 학부모</span><h3>공제급여 청구</h3><ul>
+   <li>학교에서 신청: 학교사용자 로그인 후 청구, 구비서류 우편(등기) 발송</li>
+   <li>학부모가 신청: 학부모사용자 로그인 후 청구(가정통신문 첨부), 구비서류 우편(등기) 발송</li>
+  </ul>
+  <p><b>구비서류</b></p><ol>
+   <li>공제급여청구서</li><li>의료비영수증 원본</li><li>청구인 통장사본</li><li>진단서(50만 원 이상 청구 시)</li><li>주민등록등본(50만 원 이상 청구 시)</li>
+  </ol></div>
+  <div class="card"><span class="chip">3단계 · 공제회</span><h3>공제급여 지급</h3><ul>
+   <li>공제회 접수일로부터 14일 이내 처리</li>
+   <li>학부모에게 송금, 학교에 결정내역 공문 통지(시스템에서 실시간 확인 가능)</li>
+   <li>이의가 있으면 결정일로부터 90일 이내 보상심사 청구 가능</li>
+  </ul></div>
+ </div>
+ <div class="note warn"><b>로그인 정보</b> · 학교 공제급여관리시스템 아이디와 비밀번호는 보안을 위해 이 페이지에 싣지 않습니다. 보건교사 또는 행정실에 문의해 주세요.</div>
+</div></section>
+<section class="band" id="training"><div class="wrap">
+ <h2>교직원 의무연수: 심폐소생술과 감염병 연수를 이수하고 이수증을 제출해 주세요</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3>심폐소생술 의무연수</h3>
+   <ul>
+    <li><b>대상</b>: 모든 교원(기간제 교사 포함), 학교운동부 지도자·스포츠강사 등 학교 스포츠 활동 관련자, 교육감 소속 일반직 공무원. 그 밖의 교직원(시간강사 등)은 학생 교육 참여 정도를 고려해 학교장이 정합니다.</li>
+    <li><b>시간</b>: 이론 1시간과 실습 2시간을 포함해 3시간 이상</li>
+    <li><b>내용</b>: 심폐소생술과 자동심장충격기 사용법</li>
+    <li><b>강사</b>: 응급구조사 자격 등을 갖춘 강사(교육청 강사지원 활용)</li>
+    <li><b>시기</b>: 4월(2025학년도 계획 기준 4월 28일)</li>
+    <li>다른 법령에 따른 교육이나 외부 연수에서 심폐소생술 교육을 받았다면 증빙자료 확인 후 인정됩니다. 건강상 실습이 어려운 분은 별도 계획에 따라 교육합니다.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>감염병 의무연수</h3>
+   <ul>
+    <li><b>대상</b>: 전 교직원</li>
+    <li><b>시기</b>: 3월, 연 1회</li>
+    <li><b>내용</b>: 교직원 감염병 관리(이 페이지의 <a href="#infection">감염병 관련</a> 내용 참고)</li>
+    <li><b>담당</b>: 보건교사</li>
+   </ul>
+  </div>
+ </div>
+ <div class="note">
+  <b>이수증 제출</b> · 연수를 마치면 이수증을 아래 구글시트에 올려 주세요.<br>
+  <!-- 구글시트 링크: 아래 href="#" 의 # 을 실제 구글시트 주소로 바꾸세요 -->
+  <a class="sheet" id="sheet-link" href="#">이수증 제출하기 (구글시트)</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">도농고등학교 보건실 · 자료: 2025학년도 학교보건 및 건강증진계획, 학교안전공제회 안내, 2026학년도 보건실 기록 통계(2026. 3. 1. ~ 12. 10. 기준)</div></footer>
+
+<script>
+{
+const visits=[["3월",403,85],["4월",390,80],["5월",458,91],["6월",457,108],["7월",278,42],["8월",288,61],["9월",649,100],["10월",303,53],["11월",349,59],["12월*",79,7]];
+const sym=[["소화기계",797],["근골격계",685],["순환기계",592],["호흡기계",543],["비뇨생식계",499],["피부피하계",432],["안과계",188],["이비인후계",178],["기타",139],["구강치아계",45],["정신신경계",8],["감염증",0]];
+const bedMon=[["5월",23],["6월",31],["7월",22],["8월",34],["9월",82],["10월",42],["11월",60],["12월*",10]];
+const bedHr=[["8시",1],["9시",20],["10시",58],["11시",60],["12시",25],["13시",25],["14시",59],["15시",41],["16시",15]];
+const bedGr=[["1학년",83],["2학년",110],["3학년",111]];
+const bedBed=[["1번 침상",219],["2번 침상",68],["3번 침상",12],["4번 침상",5]];
+const dis=[
+["인플루엔자","발열, 두통, 근육통, 인후통, 기침, 객담","유행 차단 목적의 등교중지는 의미 없으나 환자 상태에 따라 실시","1~4일(평균 2일)"],
+["수두","피부 발진, 수포, 발열, 피로감","모든 수포에 가피(딱지)가 생길 때까지","10~21일"],
+["유행성이하선염","이하선 부종, 발열, 두통, 근육통","증상 발생 후 5일까지","14~25일"],
+["유행성각결막염","충혈, 안통, 이물감, 눈물, 눈곱, 눈부심","격리 없이 개인위생수칙 철저 준수 권장","5~7일"],
+["급성출혈성결막염","충혈, 안통, 이물감, 결막하출혈","격리 없이 개인위생수칙 철저 준수 권장","8~48시간"],
+["수족구병","발열, 손·발바닥·구강 내 수포 및 궤양","수포 발생 후 6일간 또는 가피가 생길 때까지","3~7일"],
+["노로바이러스","오심, 구토, 설사, 복통, 발열","증상 소실 후 48시간까지","24~48시간"],
+["성홍열","미만성 구진, 발열, 두통, 구토, 인후염","항생제 치료 시작 후 24시간까지","1~3일"],
+["결핵","발열, 전신 피로감, 식은땀, 체중 감소","약물 치료 시작 후 2주까지","수년까지 가능"],
+["백일해","상기도 감염 증상, 발작적 기침, 구토","항생제 투여 후 5일까지","7~20일"],
+["홍역","발진, 발열, 기침, 콧물, 코플릭 반점","발진이 나타난 후 4일까지","7~21일"],
+["풍진","구진성 발진, 림프절 종창, 미열","발진이 나타난 후 7일까지","14~23일"],
+["수막구균성 수막염","두통, 발열, 경부 경직, 오심, 구토","항생제 치료 시작 후 24시간까지","2~10일"],
+["감기","발열, 기침, 객담 등 호흡기 증상","등교중지 안 함","보통 2~14일"]];
+const fmt=n=>n.toLocaleString('ko-KR');
+const bars=(id,data,unit)=>{const el=document.getElementById(id);const max=Math.max(...data.map(d=>d[1]))||1;const tot=data.reduce((a,d)=>a+d[1],0);
+ el.innerHTML=data.map(d=>`<div class="bar" title="${d[0]}: ${fmt(d[1])}${unit} (${(d[1]/tot*100).toFixed(1)}%)"><span>${d[0]}</span><div class="t"><div class="f" style="width:${d[1]/max*100}%"></div></div><span class="v">${fmt(d[1])}</span></div>`).join('')};
+bars('visitBars',visits.map(v=>[v[0],v[1]+v[2]]),'건');
+bars('symBars',sym,'건');bars('bedMon',bedMon,'건');bars('bedHr',bedHr,'건');bars('bedGr',bedGr,'건');bars('bedBed',bedBed,'건');
+const vt=visits.reduce((a,v)=>[a[0]+v[1],a[1]+v[2]],[0,0]);
+document.getElementById('visitRows').innerHTML=visits.map(v=>`<tr><td>${v[0]}</td><td class="n">${fmt(v[1])}</td><td class="n">${fmt(v[2])}</td><td class="n">${fmt(v[1]+v[2])}</td></tr>`).join('')+`<tr><th>합계</th><th class="n">${fmt(vt[0])}</th><th class="n">${fmt(vt[1])}</th><th class="n">${fmt(vt[0]+vt[1])}</th></tr>`;
+document.getElementById('disRows').innerHTML=dis.map(d=>`<tr>${d.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
